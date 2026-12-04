@@ -13,7 +13,7 @@ Everything uses the free Gemini API: `gemini-embedding-001` for embeddings and `
 python -m venv .venv
 .venv\Scripts\activate            # Windows   (Mac/Linux: source .venv/bin/activate)
 pip install -r requirements.txt
-git clone --depth 1 https://github.com/mkdocs/mkdocs.git     # or download the ZIP and rename the folder to "mkdocs"
+export MKDOCS_DOCS="mkdocs/mkdocs-master/docs/user-guide"    # Windows PowerShell: $env:MKDOCS_DOCS="mkdocs/mkdocs-master/docs/user-guide"
 export GOOGLE_API_KEY="your-ai-studio-key"                   # Windows PowerShell: $env:GOOGLE_API_KEY="..."
 
 python index.py        # embed the chunks and save index.json (run once)
@@ -23,7 +23,7 @@ python traces.py       # deliverable 7 -> traces.md
 streamlit run app.py   # bonus 2: chat app in the browser
 ```
 
-If the docs live elsewhere, set `MKDOCS_DOCS` to the `docs/user-guide` folder. On Windows set `PYTHONUTF8=1`.
+The MkDocs docs are included in this repo, so there is nothing extra to download. On Windows set `PYTHONUTF8=1`.
 The chat model can be changed with the `CHAT_MODEL` environment variable.
 
 ## Files
@@ -74,7 +74,7 @@ LangChain `InMemoryVectorStore`, **cosine similarity**. Vectors are saved to `in
 
 ## 5. Sample questions and retrieved context
 
-Top 3 chunks per question, with cosine scores. The full chunk text is in [`retrieval_results.md`](retrieval_results.md).
+Top 3 chunks per question, with cosine scores. The returned text of each chunk (first 700 characters) is in [`retrieval_results.md`](retrieval_results.md).
 
 | Question | Top results (score) |
 |---|---|
