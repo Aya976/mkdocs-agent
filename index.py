@@ -1,4 +1,3 @@
-"""Embed the cleaned chunks and store them in an InMemoryVectorStore (deliverables 3 and 4)."""
 import sys, time
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
@@ -25,12 +24,12 @@ class QueryEmbeddings:
 def build_index(embeddings=None, batch=20):
     chunks = load_clean_chunks(config.DOCS_DIR)
     emb = embeddings or QueryEmbeddings(*get_embeddings())
-    store = InMemoryVectorStore(emb)             # similarity = cosine
-    for i in range(0, len(chunks), batch):       # small batches + pause: stay under free-tier rate limits
+    store = InMemoryVectorStore(emb)             
+    for i in range(0, len(chunks), batch):       
         store.add_documents(chunks[i:i + batch])
         print(f"embedded {min(i + batch, len(chunks))}/{len(chunks)}")
         time.sleep(1)
-    store.dump(str(config.INDEX_PATH))           # cache vectors so we embed only once
+    store.dump(str(config.INDEX_PATH))           
     return store
 
 

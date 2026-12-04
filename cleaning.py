@@ -1,4 +1,3 @@
-"""Chunk cleaning before embedding (deliverable 2). Code fences are never modified."""
 import re
 from pathlib import Path
 from langchain_core.documents import Document
@@ -13,31 +12,31 @@ def ref_names(path):
 
 
 def clean_prose(t, refs):
-    t = re.sub(r"<!--.*?-->", "", t, flags=re.S)                  # HTML comments
-    t = REF_DEF.sub("", t)                                        # [ref]: url definitions
-    t = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", t)               # images -> alt text
-    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)                # [text](url) -> text
-    t = re.sub(r"\[([^\]]+)\]\[[^\]]*\]", r"\1", t)               # [text][ref] -> text
-    t = re.sub(r"\[([^\]]+)\](?!\()",                             # [ref] shortcut links -> text
+    t = re.sub(r"<!--.*?-->", "", t, flags=re.S)                  
+    t = REF_DEF.sub("", t)                                        
+    t = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", t)               
+    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)                
+    t = re.sub(r"\[([^\]]+)\]\[[^\]]*\]", r"\1", t)               
+    t = re.sub(r"\[([^\]]+)\](?!\()",                             
                lambda m: m.group(1) if re.sub(r"\s+", " ", m.group(1).lower()) in refs else m.group(0), t)
-    t = re.sub(r"</?[a-zA-Z][^>]*>", "", t)                       # HTML tags, keep inner text
+    t = re.sub(r"</?[a-zA-Z][^>]*>", "", t)                       
     t = re.sub(r"^\s*!!! (\w+)(?: \"([^\"]*)\")?", lambda m: f"{m.group(1).upper()}: {m.group(2) or ''}".rstrip(), t, flags=re.M)
-    t = re.sub(r"^\s*-{3,}\s*$", "", t, flags=re.M)               # horizontal rules
-    t = re.sub(r"\*\*(.+?)\*\*|__(.+?)__", lambda m: m.group(1) or m.group(2), t)   # bold markers
+    t = re.sub(r"^\s*-{3,}\s*$", "", t, flags=re.M)               
+    t = re.sub(r"\*\*(.+?)\*\*|__(.+?)__", lambda m: m.group(1) or m.group(2), t)   
     t = re.sub(r"[ \t]+$", "", t, flags=re.M)
     return t
 
 
 def clean_text(text, refs):
     """Clean prose, copy fenced code verbatim."""
-    text = re.sub(r"^[ \t]*> ?", "", text, flags=re.M)         # blockquote markers (keeps the "NOTE:" label)
+    text = re.sub(r"^[ \t]*> ?", "", text, flags=re.M)         
     out, prose, code, in_fence = [], [], [], False
     for line in text.splitlines():
         if FENCE.match(line):
-            if not in_fence:                     # opening fence: flush prose
+            if not in_fence:                     
                 out.append(clean_prose("\n".join(prose), refs)); prose = []
             code.append(line)
-            if in_fence:                         # closing fence: flush code verbatim
+            if in_fence:                         
                 out.append("\n".join(code)); code = []
             in_fence = not in_fence
         elif in_fence:
@@ -56,9 +55,9 @@ def load_clean_chunks(docs_dir):
         src = c.metadata["source"]
         if src in SKIP_FILES:
             continue
-        head, _, body = c.page_content.partition("\n")      # keep the breadcrumb line untouched
+        head, _, body = c.page_content.partition("\n")      
         body = clean_text(body, ref_names(docs_dir / src))
-        if len(body) < 20:                                  # nothing left after cleaning
+        if len(body) < 20:                                  
             continue
         cleaned.append(Document(f"{head}\n{body}", metadata=c.metadata))
     return cleaned

@@ -1,14 +1,12 @@
-"""Heading-based chunking of the MkDocs user guides (deliverable 1)."""
 import re
 from pathlib import Path
 from langchain_core.documents import Document
 
-MAX_CHARS = 3000      # ~750 tokens, far below the 2048-token embedding limit
-FENCE = re.compile(r"^\s*(?:>\s?)*\s*(```|~~~)")   # also fences inside blockquotes
+MAX_CHARS = 3000     # 750 tokens, far below the 2048-token embedding limit
+FENCE = re.compile(r"^\s*(?:>\s?)*\s*(```|~~~)")   
 
 
 def _split_by_headings(text):
-    """Yield (h2, h3, body) at every '## ' / '### ' heading, ignoring headings inside code fences."""
     h2 = h3 = None
     buf, in_fence = [], False
     title = None
@@ -39,7 +37,6 @@ def _split_by_headings(text):
 
 
 def _cap(body, limit=MAX_CHARS):
-    """Split an oversized section at blank lines that are outside code fences."""
     if len(body) <= limit:
         return [body]
     paras, cur, in_fence = [], [], False

@@ -1,4 +1,3 @@
-"""Step 6: the MkDocs guide agent (deliverable 6): LangGraph + Gemini, two tools."""
 import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -13,7 +12,7 @@ from langgraph.prebuilt import ToolNode, tools_condition
 import config
 from index import load_index
 
-if hasattr(sys.stdout, "reconfigure"):          # not present when a host like Streamlit replaces stdout
+if hasattr(sys.stdout, "reconfigure"):          
     sys.stdout.reconfigure(encoding="utf-8")
 
 K = 3

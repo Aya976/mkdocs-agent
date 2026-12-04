@@ -1,4 +1,3 @@
-"""Bonus 2: Streamlit chat app for the MkDocs guide agent.   Run:  streamlit run app.py"""
 import uuid
 
 import streamlit as st
@@ -19,7 +18,7 @@ EXAMPLES = [
 
 @st.cache_resource(show_spinner="Loading the agent and vector index...")
 def get_agent():
-    return build_agent()          # one agent shared by all sessions; memory is separated by thread id
+    return build_agent()          
 
 
 def new_conversation():
@@ -59,7 +58,7 @@ if prompt:
         with st.spinner("Thinking..."):
             try:
                 answer, trace = ask(get_agent(), prompt, thread=st.session_state.thread)
-            except Exception as e:                      # e.g. missing key or free-tier rate limit
+            except Exception as e:                      
                 answer, trace = f"Something went wrong: `{type(e).__name__}`: {e}", []
         st.markdown(answer)
         if trace:

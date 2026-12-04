@@ -1,4 +1,3 @@
-"""Step 7: run the sample questions through the agent and save the traces (deliverable 7)."""
 import sys
 import time
 
@@ -22,14 +21,14 @@ if __name__ == "__main__":
         print(f"[{i}/{len(QUESTIONS)}] {q}")
         out.append(f"## {i}. {q}\n\n*Expected: {kind}*\n")
         try:
-            answer, trace = ask(agent, q, thread=f"trace-{i}")      # fresh thread per question
-        except Exception as e:                                       # e.g. free-tier rate limit
+            answer, trace = ask(agent, q, thread=f"trace-{i}")      
+        except Exception as e:                                       
             answer, trace = f"ERROR: {type(e).__name__}: {e}", []
         calls = [t for t in trace if t.startswith("TOOL CALL")]
         out.append("**Tools called:** " + (", ".join(c.split("  ", 1)[1] for c in calls) if calls else "none") + "\n")
         out.append("```text\n" + ("\n".join(trace) if trace else "(no tools called)") + "\n```\n")
         out.append("**Final answer:**\n\n" + answer + "\n")
         print("   tools:", [c.split("  ", 1)[1] for c in calls] or "none")
-        time.sleep(3)                                                # stay under free-tier rate limits
+        time.sleep(3)                                                
     open("traces.md", "w", encoding="utf-8").write("\n".join(out))
     print("\nsaved traces.md")

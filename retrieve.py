@@ -1,18 +1,15 @@
-"""Step 5: run the sample questions against the vector DB and save the returned context (deliverable 5)."""
 import sys
 from index import load_index
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-K = 3  # chunks returned per question
+K = 3  
 
 QUESTIONS = [
-    # required: one per kind of need
-    "How do I add a page to the navigation?",                                   # docs only
-    "What's today's date?",                                                     # time only
-    "Give me the `copyright` line for my mkdocs.yml with the current year.",   # both tools
-    "Hi, what can you help me with?",                                           # no tool
-    # extra docs questions, to show retrieval quality
+    "How do I add a page to the navigation?",                                   
+    "What's today's date?",                                                     
+    "Give me the `copyright` line for my mkdocs.yml with the current year.",   
+    "Hi, what can you help me with?",                                           
     "How do I deploy my site to GitHub Pages?",
     "How do I change the theme to readthedocs?",
 ]
@@ -33,7 +30,6 @@ if __name__ == "__main__":
     out = "\n".join(lines)
     open("retrieval_results.md", "w", encoding="utf-8").write(out)
 
-    # short console summary
     for q in QUESTIONS:
         print("\nQ:", q)
         for doc, score in search(store, q):
